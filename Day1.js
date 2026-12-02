@@ -31,3 +31,60 @@ console.log(isEven(4));
 console.log(greet("Alex"));
 console.log(largest(10,25,15));
 
+function makeCounter(){
+    let count=0;
+    return function(){
+        count+=1;
+        return count;
+    }
+}
+
+const counter=makeCounter();
+const counter2=makeCounter();
+console.log(counter());
+console.log(counter());
+console.log(counter2());
+console.log(counter2());
+
+function makeGreeter(greeting) {
+  return function(name) {
+    return greeting + ", " + name;
+  };
+}
+
+const sayHello = makeGreeter("Hello");
+console.log(sayHello("Ravi"));
+console.log(makeGreeter("Namaste")("Eswar"));
+
+const tasks=[
+    {id:1, title:"learn basics of js", done:false},
+    {id:2, title:"do one leetcode problem", done:false},
+    {id:3, title:"solve one aptitude question", done:false}
+];
+
+for(let i=0;i<tasks.length;i++){
+    console.log(tasks[i]);
+}
+
+function addTask(title){
+    const newTask={id:tasks.length+1, title:title, done:false};
+    tasks.push(newTask);
+}
+
+addTask("revice today topics");
+function completedTask(id){
+    for(let i=0;i<tasks.length;i++){
+        if(id===tasks[i].id){
+            tasks[i].done=true;
+            break;
+        }
+    }
+}
+
+completedTask(1);
+completedTask(3);
+const pendings=tasks.filter(task => task.done===false);
+console.log(pendings);
+
+const titles = tasks.map(task => task.title);
+console.log(titles);
