@@ -56,6 +56,16 @@ const sayHello = makeGreeter("Hello");
 console.log(sayHello("Ravi"));
 console.log(makeGreeter("Namaste")("Eswar"));
 
+function createIdGenerator(startFrom = 0) {
+  let count = startFrom;
+  return function () {
+    count += 1;
+    return count;
+  };
+}
+
+const getNextId = createIdGenerator();
+
 const tasks=[
     {id:1, title:"learn basics of js", done:false},
     {id:2, title:"do one leetcode problem", done:false},
@@ -67,7 +77,7 @@ for(let i=0;i<tasks.length;i++){
 }
 
 function addTask(title){
-    const newTask={id:tasks.length+1, title:title, done:false};
+    const newTask={id:getNextId, title:title, done:false};
     tasks.push(newTask);
 }
 
@@ -83,7 +93,7 @@ function completedTask(id){
 
 completedTask(1);
 completedTask(3);
-const pendings=tasks.filter(task => task.done===false);
+const pendings=tasks.filter(task => !task.done);
 console.log(pendings);
 
 const titles = tasks.map(task => task.title);
