@@ -13,7 +13,7 @@ const tasks = [
 ];
 
 function toggleTask(tasks,id){
-    if(tasks.length===0) return 0;
+    if(tasks.length===0) return [];
     return tasks.map((task)=>{
         if(task.id===id){
             return {...task, done:!task.done};
@@ -28,3 +28,9 @@ const updatedTasks = toggleTask(tasks, 2);
 
 console.log("Old tasks:", tasks);
 console.log("New tasks:", updatedTasks);
+
+/*
+- { a, b } = obj         -> Pull values out of an object cleanly.
+- { ...obj, key: val }   -> Clone an object and update one property safely.
+- !value                 -> Flips true to false (or false to true).
+*/

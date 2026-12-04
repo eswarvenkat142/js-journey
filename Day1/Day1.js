@@ -64,7 +64,7 @@ function createIdGenerator(startFrom = 0) {
   };
 }
 
-const getNextId = createIdGenerator();
+const getNextId = createIdGenerator(3);
 
 const tasks=[
     {id:1, title:"learn basics of js", done:false},
@@ -72,27 +72,28 @@ const tasks=[
     {id:3, title:"solve one aptitude question", done:false}
 ];
 
-for(let i=0;i<tasks.length;i++){
-    console.log(tasks[i]);
-}
-
 function addTask(title){
-    const newTask={id:getNextId, title:title, done:false};
+    const newTask={id:getNextId(), title:title, done:false};
     tasks.push(newTask);
 }
 
 addTask("revice today topics");
-function completedTask(id){
-    for(let i=0;i<tasks.length;i++){
-        if(id===tasks[i].id){
-            tasks[i].done=true;
-            break;
-        }
+
+function completeTask(id){
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+        task.done = true;
     }
 }
 
-completedTask(1);
-completedTask(3);
+completeTask(1);
+completeTask(3);
+
+for(let i=0;i<tasks.length;i++){
+    const status = tasks[i].done ? "done" : "pending";
+    console.log(`${tasks[i].id}. ${tasks[i].title} - ${status}`);
+}
+
 const pendings=tasks.filter(task => !task.done);
 console.log(pendings);
 
