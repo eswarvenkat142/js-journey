@@ -26,3 +26,28 @@ for (const [fruit, count] of Object.entries(stock)) {
 
 const outOfStock=Object.entries(stock).filter(([fruit,count])=> count===0).map(([fruit,count])=> fruit);
 console.log(outOfStock);
+
+/*
+1. ARRAY METHODS
+-> .reduce((acc, num) => ..., init) -> turns array into 1 value (always return acc if using {})
+-> .find(item => condition)         -> returns FIRST matching object (or undefined if none match)
+-> .filter(item => condition)       -> keeps all items where condition is true (returns new array)
+-> .map(item => newValue)           -> transforms each item into a new array of the same length
+-> .some(item => condition)         -> returns true if AT LEAST ONE item passes
+-> .every(item => condition)        -> returns true if ALL items pass
+
+2. OBJECT ITERATION
+-> Object.keys(obj)                 -> array of keys
+-> Object.values(obj)               -> array of values
+-> Object.entries(obj)              -> array of [key, value] pairs for looping or chaining
+
+3. COMMON MISTAKES TO AVOID
+-> Initializing max with 0          -> fails on negative numbers; omit initial value or use -Infinity
+-> Returning strings in .find()     -> non-empty strings count as true and match the wrong item
+-> Using .find() to grab a property -> .find() returns the whole object; access .marks afterward
+
+4. EDGE CASES
+-> Empty array [] + .reduce()       -> crashes without initial value; pass 0 for sums or guard length
+-> Empty array [] + .every()        -> safely returns true
+-> Empty array [] + .some()         -> safely returns false
+*/

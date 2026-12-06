@@ -63,3 +63,20 @@ console.log("Grade Counts:");
 for (const [grade, count] of Object.entries(summary)) {
   console.log(`${grade}: ${count}`);
 }
+
+/*
+1. .reduce() INITIAL VALUE RULE
+-> Summing objects   -> MUST pass 0 (otherwise sum starts as an object)
+-> Finding max/topper -> OMIT 0 (0 beats negative numbers; guard [] with if length === 0)
+-> Always return acc -> if using {} in .reduce(), you must write return acc
+
+2. OBJECTS IN .reduce() & .filter()
+-> Access property   -> add student.marks, not student
+-> Return full item  -> in topper(), return student or big (not student.marks)
+-> .filter() rule    -> expects true/false only; chain .map() if you only want names
+
+3. KEY SHORTCUTS
+-> .every()          -> true if ALL pass (safe on [])
+-> .some()           -> true if AT LEAST ONE passes (safe on [])
+-> Object.entries()  -> turns { A: 2 } into [["A", 2]] so you can loop with [key, val]
+*/
