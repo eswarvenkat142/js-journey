@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart</title>
+</head>
+<body>
+  <h2>Cart</h2>
+  <ul id="cart"></ul>
+  <p id="total"></p>
+
+  <script>
+    const cartList = document.querySelector("#cart"); // Fix 1: Added #
+    const totalText = document.querySelector("#total");
+
+    const cart = [
+      { item: "pen", price: 10, qty: 3 },
+      { item: "book", price: 50, qty: 2 }
+    ];
+
+    function renderCart(cart) {
+      cartList.textContent = ""; // Fix 3: Clear old items first
+
+      // Edge case: empty cart
+      if (cart.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "Cart is empty";
+        cartList.appendChild(li);
+        totalText.textContent = "Total: 0";
+        return;
+      }
+
+      cart.forEach((c) => {
+        const li = document.createElement("li");
+        li.textContent = c.item + " x " + c.qty;
+        cartList.appendChild(li);
+      });
+
+      // Fix 2: Added initial value 0 to reduce
+      totalText.textContent = "Total: " + cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+    }
+
+    renderCart(cart);
+    renderCart(cart);
+  </script>
+</body>
+</html>
+
+/*
+BUG 1: WRONG SELECTOR
+-> Wrong: querySelector("cart")
+-> Correct: querySelector("#cart")
+-> Missing # searches for a tag instead of an ID.
+-> Null error? Check the selector and HTML first.
+
+BUG 2: WRONG REDUCE RESULT
+-> Wrong: reduce((sum, c) => sum + c.price * c.qty)
+-> Correct: reduce((sum, c) => sum + c.price * c.qty, 0)
+-> Without 0, the first object becomes the accumulator.
+-> When calculating a numeric total, start with 0.
+
+BUG 3: DUPLICATE ITEMS
+-> Cause: Old elements remain during the next render.
+-> Fix: cartList.textContent = "";
+-> Rendering the same data twice should not duplicate the UI.
+
+EDGE CASE
+-> Empty cart must show a message and total 0.
+-> Handle empty data before normal processing.
+
+FUTURE IMPORTANT
+-> Keep data and UI synchronized.
+-> Reusable render functions must work on repeated calls.
+-> Test normal data, empty data and repeated execution.
+-> Never fix errors blindly. Find the root cause first.
+
+DEBUGGING PATTERN
+-> Read error -> Find line -> Understand cause -> Fix -> Retest
+
+EXPECTED RESULT
+-> pen x 3
+-> book x 2
+-> Total: 130
+-> No duplicates after repeated rendering.
+*/

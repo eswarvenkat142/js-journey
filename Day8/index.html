@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day 8</title>
+  <style>
+    .highlight { background: yellow; }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Hello</h1>
+  <p class="note">First note</p>
+  <p class="note">Second note</p>
+  <button id="btn">Click me</button>
+  <ul id="list"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+/*
+HTML STRUCTURE
+-> HTML = structure of the webpage
+-> head = page information and settings
+-> body = visible webpage content
+-> style = CSS rules
+-> script = connects JavaScript to HTML
+
+ELEMENTS AND ATTRIBUTES
+-> id = unique identifier for an element
+-> class = shared label for multiple elements
+-> h1 = heading
+-> p = paragraph
+-> button = clickable button
+-> ul = unordered list
+-> li = individual list item
+
+CSS
+-> .highlight = yellow background
+-> .done = gray text with strikethrough
+-> .className = select elements by class
+-> #idName = select an element by ID
+
+DOM CONNECTION
+-> HTML = initial page structure
+-> DOM = browser's object representation of the page
+-> JavaScript = finds, changes, creates and removes elements
+-> Empty ul = container for dynamically created list items
+
+COMMON MISTAKES
+-> Do not repeat the same ID on multiple elements
+-> Keep HTML IDs and JS selectors matching
+-> Keep script.js in the correct folder
+-> Place script at the bottom so elements exist before JS runs
+-> Alternatively, use defer for an external script in head
+*/
