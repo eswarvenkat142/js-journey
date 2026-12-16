@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes</title>
+</head>
+<body>
+  <h2>Notes</h2>
+
+  <form id="form">
+    <input id="noteInput" type="text" placeholder="Write a note">
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="notes"></ul>
+  <p id="count"></p>
+
+  <script>
+    const form = document.querySelector("#form");
+    const input = document.querySelector("#noteInput");
+    const notes = document.querySelector("#notes");
+    const count = document.querySelector("#count");
+
+    let items = [];
+
+   
+    function render() {
+      notes.textContent = "";
+
+      items.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+
+        const btn = document.createElement("button");
+        btn.textContent = "Delete";
+
+        // Fix 1: Execute removeItem only after clicking
+        // btn.addEventListener("click", removeItem(text));
+
+        btn.addEventListener("click", () => removeItem(text));
+
+        li.appendChild(btn);
+        notes.appendChild(li);
+      });
+
+      count.textContent = "Notes: " + items.length;
+    }
+
+    function removeItem(text) {
+      items = items.filter((t) => t !== text);
+      render();
+    }
+
+    
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();   // Fix 2: Prevent default form submission
+
+      const value = input.value.trim();  // Fix 3: Read the latest input
+
+      if (value === "") return;
+
+      items.push({
+        id: nextId++,
+        text: value
+      });
+
+      render();  // Fix 4: Update the webpage after state change
+
+      input.value = "";
+    });
+
+    /*
+    BUGS AND FIXES
+    -> Reading input outside an event captures an old value.
+    -> fn() executes immediately; () => fn() waits for the event.
+    -> preventDefault() prevents default form submission.
+    -> push() changes state, not the DOM. Call render().
+
+    FUTURE IMPORTANT
+    -> filter() by text removes all matching duplicate notes.
+    -> Use unique IDs to delete individual items reliably.
+    -> Use trim() and validation to prevent empty notes.
+
+    DEBUGGING PATTERN
+    -> Check event -> Input value -> State change -> Render.
+    */
+  </script>
+</body>
+</html>
+
