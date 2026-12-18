@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping List</title>
+</head>
+<body>
+  <h2>Shopping List</h2>
+
+  <form id="form">
+    <input id="itemInput" placeholder="Item">
+    <input id="priceInput" placeholder="Price">
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="list"></ul>
+  <p id="total"></p>
+
+  <script>
+    const form = document.querySelector("#form");
+    const itemInput = document.querySelector("#itemInput");
+    const priceInput = document.querySelector("#priceInput");
+    const list = document.querySelector("#list");
+    const total = document.querySelector("#total");
+
+    // Fix 1: Load saved items safely
+    let items = loadItems();
+
+    function loadItems() {
+      const saved = localStorage.getItem("items");
+
+      if (saved === null) return []; // Handle first visit
+
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : []; // Ensure array
+      } catch (error) {
+        return []; // Handle corrupted JSON
+      }
+    }
+
+    function save() {
+      // Fix 2: Convert array into JSON before saving
+      localStorage.setItem("items", JSON.stringify(items));
+    }
+
+    function render() {
+      list.textContent = "";
+
+      items.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.textContent = item.name + " - " + item.price;
+
+        const btn = document.createElement("button");
+        btn.textContent = "Remove";
+
+        btn.addEventListener("click", () => {
+          items.splice(index, 1);
+          save();
+          render();
+        });
+
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+
+      total.textContent = "Total: " +
+        items.reduce((sum, i) => sum + i.price, 0);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); // Fix 3: Prevent page reload
+
+      const name = itemInput.value.trim();
+      const priceText = priceInput.value.trim();
+      const price = Number(priceText); // Fix 4: Convert string to number
+
+      // Fix 5: Reject empty, invalid and negative inputs
+      if (
+        name === "" ||
+        priceText === "" ||
+        !Number.isFinite(price) ||
+        price < 0
+      ) {
+        return;
+      }
+
+      items.push({ name, price });
+
+      save();
+      render();
+
+      // Improvement: Clear inputs after successful submission
+      itemInput.value = "";
+      priceInput.value = "";
+    });
+
+    render();
+
+
+    /*
+
+    -> getItem() returns null when the key does not exist.
+    -> JSON.parse(null) returns null, not an empty array.
+    -> Use null check + try/catch for safe data loading.
+    -> Array.isArray() ensures parsed data is an array.
+    -> JSON.stringify() converts arrays and objects into JSON text.
+    -> JSON.parse() restores JavaScript data from JSON text.
+    -> Input values are always strings.
+    -> Convert prices using Number() before storing them.
+    -> Number("") returns 0, so validate empty input separately.
+    -> Number.isFinite() rejects NaN and Infinity.
+    -> reduce() requires numeric prices for correct addition.
+    -> splice(index, 1) removes one element at the given index.
+    -> e.preventDefault() prevents default form submission.
+    -> Validate inputs before updating state.
+    -> Save and render after every data modification.
+
+    BUG HUNT REMEMBER:
+
+    -> First visit crash -> Check null values.
+    -> Reload crash -> Check JSON conversion.
+    -> Incorrect total -> Check data types.
+    -> Unexpected reload -> Check preventDefault().
+    -> Invalid data -> Check input validation.
+
+    -> Load -> Validate -> Update State -> Save -> Render.
+    */
+  </script>
+</body>
+</html>
