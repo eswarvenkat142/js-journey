@@ -1,0 +1,262 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* 2. Navbar */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 32px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155; /* Fix: Separate navbar and hero */
+}
+
+.logo {
+  color: white;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.links a {
+  color: white;
+}
+
+.links a:hover {
+  color: #60a5fa;
+}
+
+
+/* 3. Hero Section */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 80px 20px;
+  background: #0f172a;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+}
+
+
+/* Reusable Button Styling */
+
+.btn {
+  background: #2563eb;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #5076de;
+}
+
+
+/* 4. Skills Section */
+
+.skills {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.skills h2 {
+  margin-bottom: 24px;
+}
+
+.skill-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill {
+  background: #dbeafe;
+  color: #0f172a;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+
+/* 5. Projects Section */
+
+.projects {
+  padding: 40px 20px;
+}
+
+.projects h2 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.project-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  width: 300px;
+  max-width: 100%;
+  padding: 24px;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+
+.card h3 {
+  color: #0f172a;
+}
+
+.card p {
+  color: #475569;
+}
+
+.card .btn {
+  margin-top: auto; /* Pushes button to the bottom */
+  align-self: flex-start;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+
+/* 6. Footer */
+
+footer {
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 24px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+footer a {
+  color: #60a5fa;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* 7. Mobile Responsive Styles */
+
+@media (max-width: 600px) {
+
+  .navbar {
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .links {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 50px 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+}
+
+
+/*
+
+CSS BASICS:
+
+-> Box Model: Content -> Padding -> Border -> Margin.
+-> border-box includes padding and border within width.
+-> rem depends on root font size.
+-> .card p selects paragraphs inside a card.
+
+FLEXBOX:
+
+-> display: flex on parent activates Flexbox.
+-> flex-direction decides the main axis.
+-> justify-content = Main axis.
+-> align-items = Cross axis.
+-> gap = Space between items.
+-> flex-wrap: wrap allows items to move onto new lines.
+-> margin-top: auto pushes buttons down in a flex column.
+-> align-self controls individual item alignment.
+
+IMPORTANT PATTERNS:
+
+-> Navbar: flex + space-between + align-items center.
+-> Hero: flex + column + center.
+-> Skills and Projects: flex + wrap + center + gap.
+-> Hover: transition + transform: translateY(-4px).
+-> Responsive: max-width: 100% + media queries.
+
+DON'T FORGET:
+
+-> Add transition in the normal selector, not :hover.
+-> Media queries apply when their conditions match.
+-> Check specificity when CSS gets overridden.
+-> Check fixed widths when horizontal overflow occurs.
+-> Use DevTools to inspect and debug CSS.
+-> Test both desktop and mobile layouts.
+*/

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing</title>
+
+  <style>
+    /* Global Styles */
+
+    * {
+      box-sizing: border-box; /* Fix 1: Predictable width */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    /* Header */
+
+    .header {
+      display: flex; /* Fix 2: Activate Flexbox */
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #1e293b;
+    }
+
+    .header .brand {
+      color: white;
+      font-weight: bold;
+    }
+
+    .header .contact {
+      color: #93c5fd;
+    }
+
+    /* Pricing Layout */
+
+    .plans {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap; /* Fix 3: Responsive wrapping */
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    /* Pricing Cards */
+
+    .plan {
+      width: 300px;
+      max-width: 100%;
+      padding: 24px;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .plan h3 {
+      color: #1e293b;
+    }
+
+    .plan .price {
+      color: #16a34a;
+      font-size: 2rem;
+    }
+
+    /* Choose Button */
+
+    .plan .buy {
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    /* Featured Plan */
+
+    .plan.featured {
+      border-color: #2563eb; /* Fix 4: Higher specificity */
+    }
+
+    /* Hover Effect */
+
+    .plan .buy:hover {
+      background: #1d4ed8; /* Fix 5: Correct spelling */
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <span class="brand">PlanHub</span>
+    <a class="contact" href="#">Contact</a>
+  </div>
+
+  <div class="plans">
+
+    <div class="plan">
+      <h3>Basic</h3>
+      <p class="price">$5</p>
+      <button class="buy">Choose</button>
+    </div>
+
+    <div class="plan featured">
+      <h3>Pro</h3>
+      <p class="price">$15</p>
+      <button class="buy">Choose</button>
+    </div>
+
+    <div class="plan">
+      <h3>Team</h3>
+      <p class="price">$30</p>
+      <button class="buy">Choose</button>
+    </div>
+
+  </div>
+
+</body>
+</html>
+
+<!--
+BUGS AND FIXES:
+
+-> Alignment not working:
+   Check display: flex on the parent.
+
+-> Unexpected element width:
+   Content-box adds padding and border to the width.
+   Border-box includes them within the specified width.
+
+-> Cards not responsive:
+   Use flex-wrap: wrap and max-width: 100%.
+
+-> CSS rule getting overridden:
+   Check specificity and source order.
+
+-> Hover not working:
+   Check selector and property spelling.
+
+
+IMPORTANT THINGS TO REMEMBER:
+
+-> .plan.featured selects an element having both classes.
+-> .plan .featured selects a descendant inside .plan.
+-> Higher specificity wins under the same cascade conditions.
+-> Equal specificity means the later rule wins
+   under the same cascade conditions.
+-> Invalid CSS declarations are generally ignored.
+-> transition belongs in the normal selector.
+
+
+DEBUGGING PATTERN:
+
+-> Identify the problem.
+-> Inspect the element using DevTools.
+-> Check applied, overridden and invalid CSS.
+-> Find the root cause.
+-> Fix the relevant property.
+-> Test desktop and mobile layouts.
+
+-->
