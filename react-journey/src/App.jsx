@@ -1,7 +1,3 @@
-// Date: December 22, 2026
-// Day 12 - React Basics, Components, Props, Lists and Keys
-
-
 // Exercise 1.1 - JSX and JavaScript Variables
 
 // function App() {

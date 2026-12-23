@@ -1,8 +1,3 @@
-// Date: December 22, 2026
-// Day 12 - React Bug Hunt: Props, Lists and Keys
-
-// Badge Component
-
 function Badge({ text }) {
   return <span className="badge">{text}</span>;
 }
